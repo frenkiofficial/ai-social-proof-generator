@@ -1,0 +1,116 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Social Proof Generator — Turn happy customers into testimonials that sell</title>
+  <meta name="description" content="Collect customer testimonials, see the average rating and trust score, and format each one as a website card, an Instagram caption, or a Google review — ready to copy and publish.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>Social Proof Generator</h1>
+        <p class="tagline">Turn happy customers into testimonials that sell — collect them, score how convincing each one is, and format it for your website, Instagram, or Google profile.</p>
+      </div>
+      <span class="badge">100% client-side · No sign-up · No data leaves your browser</span>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card" aria-label="Testimonials">
+      <h2>Your testimonials</h2>
+      <div class="stats-row">
+        <div class="stat">
+          <strong id="spAvg">—</strong>
+          <span>Average rating</span>
+        </div>
+        <div class="stat">
+          <strong id="spCount">—</strong>
+          <span>&nbsp;</span>
+        </div>
+      </div>
+      <div id="spDist"></div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Show only</span>
+          <select id="spFilter"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Format for</span>
+          <select id="spFormat"></select>
+        </label>
+      </div>
+      <p class="hint" id="spFormatDesc"></p>
+      <p class="hint">Click a card to preview it in the selected format.</p>
+      <div id="spList"></div>
+      <button id="spSampleBtn" class="btn secondary" type="button">Add sample testimonial (Elena Ruiz)</button>
+
+      <h2>Add your own</h2>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Customer name *</span>
+          <input type="text" id="spName" placeholder="e.g. Elena Ruiz">
+        </label>
+        <label class="field">
+          <span class="field-label">Business *</span>
+          <input type="text" id="spBusiness" placeholder="e.g. Ceramics by Elena">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Role</span>
+          <input type="text" id="spRole" placeholder="e.g. Founder">
+        </label>
+        <label class="field">
+          <span class="field-label">Rating</span>
+          <select id="spRating">
+            <option value="5">5 ★ — Excellent</option>
+            <option value="4">4 ★ — Very good</option>
+            <option value="3">3 ★ — OK</option>
+            <option value="2">2 ★ — Poor</option>
+            <option value="1">1 ★ — Bad</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">Result (with a number if you can)</span>
+        <input type="text" id="spResult" placeholder="e.g. Course signups up 25% in the first month">
+      </label>
+      <label class="field">
+        <span class="field-label">What they said *</span>
+        <textarea id="spQuote" rows="3" placeholder="e.g. The landing page explains the course better than I ever could."></textarea>
+      </label>
+      <p class="form-error" id="spFormError"></p>
+      <button id="spAddBtn" class="btn primary" type="button">Add testimonial</button>
+    </section>
+
+    <section class="card preview-card" aria-label="Formatted output">
+      <h2>Formatted for publishing</h2>
+      <pre class="proof-preview" id="spPreview">Loading…</pre>
+
+      <h3>Trust score</h3>
+      <div class="score-row">
+        <strong id="spTrust">—</strong>
+        <div class="score-track"><div class="score-bar" id="spTrustBar" style="width: 0%"></div></div>
+      </div>
+      <p class="note" id="spTrustVerdict"></p>
+      <ul class="check-list" id="spChecks"></ul>
+
+      <button id="spCopyBtn" class="btn primary wide" type="button">Copy formatted testimonial</button>
+      <p class="copy-note" id="spCopyNote"></p>
+      <p class="fineprint">Trust is scored from what makes praise believable: a full name, a business name, a specific result with a number, and a 5-star rating. Anonymous quotes with no detail score low for a reason — buyers trust specifics, not adjectives.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/frenkiofficial">@frenkiofficial</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
